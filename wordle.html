@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- TEMPLATE: swap the title for the real project name -->
+<title>Connections — A Very Bagel Christmas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="grid-overlay" id="gridOverlay" aria-hidden="true">
+  <span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span>
+</div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <a href="index.html#top" class="wordmark"><span class="sq"></span>Nuala Kennedy</a>
+    <nav class="primary-nav">
+      <a href="work.html">Work</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="wrap">
+
+    <!-- ============ HEADER ============ -->
+    <!-- Swap the eyebrow, title, tags, and the four meta values for each project. -->
+    <section class="project-header">
+      <a class="back-link" href="work.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 7L7 17M17 17H7V7"/></svg>
+        Back to all work
+      </a>
+      <h1 class="project-title">Connections — <em>One Bagel To Rule Them All</em></h1>
+
+      <!-- <div class="tags">
+        <span>UX Research</span>
+        <span>VR/AR Design</span>
+        <span>Accessibility</span>
+        <span>Figma</span>
+      </div> -->
+
+      <div class="project-meta">
+        <div>
+          <span class="meta-label">TODO</span>
+          <span class="meta-value">Add some fun tags</span>
+        </div>
+        <div>
+          <span class="meta-label">TODO</span>
+          <span class="meta-value">Add some fun tags</span>
+        </div>
+    
+      </div>
+    </section>
+
+    <!-- ============ CONNECTIONS ============ -->
+    <section class="project-summary">
+      <p>TODO: insert text. </p>
+      
+      <div class="project-hero">
+        <iframe src="https://connections.swellgarfo.com/game/-P-teH0WhK41ZCYskfEA" 
+        width="600" height="600" style="border: none;">
+        </iframe>
+        <!-- <img src="images/WB_Mock1.png" alt="Mock up of the AR game homescreen"> -->
+      </div>
+     </section>
+
+    <div class="more-work">
+      <p>Wanna play another game?</p>
+      <a class="btn-outline" href="work.html">
+        View all games
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>
+      </a>
+    </div>
+
+  </div>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-meta">
+        <span>2026</span>
+        <span>A Very Bagel Christmas</span>
+      </div>
+    </div>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox">
+  <button class="lightbox-close" id="lightboxClose" aria-label="Close enlarged image">&times;</button>
+  <img id="lightboxImg" src="" alt="">
+  <span class="lightbox-hint">Click image to zoom in</span>
+</div>
+
+<script>
+  (function(){
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightboxImg');
+    var closeBtn = document.getElementById('lightboxClose');
+
+    function openLightbox(src, alt){
+      lightboxImg.src = src;
+      lightboxImg.alt = alt || '';
+      lightboxImg.classList.remove('zoomed');
+      lightbox.classList.add('active');
+      document.body.classList.add('lightbox-open');
+    }
+    function closeLightbox(){
+      lightbox.classList.remove('active');
+      lightboxImg.classList.remove('zoomed');
+      document.body.classList.remove('lightbox-open');
+    }
+
+    document.querySelectorAll('main img').forEach(function(img){
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', function(e){
+        e.preventDefault();
+        e.stopPropagation();
+        openLightbox(this.src, this.alt);
+      });
+    });
+
+    lightboxImg.addEventListener('click', function(e){
+      e.stopPropagation();
+      this.classList.toggle('zoomed');
+    });
+
+    lightboxImg.addEventListener('mousemove', function(e){
+      if(!this.classList.contains('zoomed')) return;
+      var rect = this.getBoundingClientRect();
+      var x = ((e.clientX - rect.left) / rect.width) * 100;
+      var y = ((e.clientY - rect.top) / rect.height) * 100;
+      this.style.transformOrigin = x + '% ' + y + '%';
+    });
+
+    closeBtn.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function(e){
+      if(e.target === lightbox){ closeLightbox(); }
+    });
+    document.addEventListener('keydown', function(e){
+      if(e.key === 'Escape'){ closeLightbox(); }
+    });
+  })();
+</script>
+
+
+</body>
+</html>
