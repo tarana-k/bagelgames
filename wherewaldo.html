@@ -23,8 +23,7 @@
     <a href="index.html#top" class="wordmark"><span class="sq"></span>A Very Bagel Christmas</a>
     <nav class="primary-nav">
       <a href="index.html">Games</a>
-      <a href="index.html#about">About</a>
-      <a href="index.html#contact">Contact</a>
+      <a href="index.html#about">Dear Bagels</a>
     </nav>
   </div>
 </header>
@@ -33,92 +32,52 @@
   <div class="wrap">
 
     <!-- ============ HEADER ============ -->
-    <!-- Swap the eyebrow, title, tags, and the four meta values for each project. -->
     <section class="project-header">
       <a class="back-link" href="index.html">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 7L7 17M17 17H7V7"/></svg>
         Back to all games
       </a>
-      <h1 class="project-title">Where's Waldo? — <em>A Waldo Among Bagels</em></h1>
-
-      <!-- <div class="tags">
-        <span>UX Research</span>
-        <span>VR/AR Design</span>
-        <span>Accessibility</span>
-        <span>Figma</span>
-      </div> -->
-
-      <div class="project-meta">
-        <div>
-          <span class="meta-label">TODO</span>
-          <span class="meta-value">Add some fun tags</span>
-        </div>
-        <div>
-          <span class="meta-label">TODO</span>
-          <span class="meta-value">Add some fun tags</span>
-        </div>
-    
-      </div>
+      <h1 class="project-title">Where's Waldo (aka Tarana's mice)?</h1>
     </section>
 
     <!-- ============ WHERE'S WALDO? ============ -->
     <section class="project-summary">
-      <p>TODO: insert text. </p>
-      
-      <div class="project-hero">
-        <!-- <h1>Where's Waldo?</h1> -->
-        <!-- <p>Time: <span id="timer">0.00</span>s | <span id="status">Click Waldo!</span></p> -->
-  
-        <div id="game-wrap">
-          <!-- Replace src with your own crowd image -->
-          <img id="scene" src="images/waldo_temp.jpg" alt="Seek and find scene" />
-          <div id="marker"></div>
-        </div>
+      <p>Tarana's mice have gotten out of lab!! Help her find all 4 of them</p>
+      <p>To reveal the answer, click below</p>
+      <div id="game-wrap">
+        <img id="scene" src="images/wheres waldo.png" alt="Seek and find scene">
+        <div id="marker"></div>
+      </div>
 
-        <script>
-          // Normalized coordinates (0.0 to 1.0) so it works at any screen size
-          const waldo = { x: 0.62, y: 0.44, radius: 0.03 };
+    <!--  This script is not working :(
+      <script>
+        // Normalized coordinates (0.0 to 1.0) so it works at any screen size
+        const waldo = { x: 0.62, y: 0.44, radius: 0.03 };
 
-          const img = document.getElementById("scene");
-          const marker = document.getElementById("marker");
-          const timerEl = document.getElementById("timer");
-          const statusEl = document.getElementById("status");
+        const img = document.getElementById("scene");
+        const marker = document.getElementById("marker");
+        const statusEl = document.getElementById("status");
+        const startTime = performance.now();
+        let found = false;
 
-          let startTime = performance.now();
-          let found = false;
-
-          const interval = setInterval(() => {
-            if (!found) {
-              timerEl.textContent = ((performance.now() - startTime) / 1000).toFixed(2);
-            }
-          }, 50);
-        
-          img.addEventListener("click", (e) => {
+        img.addEventListener("click", (e) => {
           if (found) return;
           const rect = img.getBoundingClientRect();
-          const clickX = (e.clientX - rect.left) / rect.width;
-          const clickY = (e.clientY - rect.top) / rect.height;
+          const x = (e.clientX - rect.left) / rect.width;
+          const y = (e.clientY - rect.top) / rect.height;
 
-          const dist = Math.hypot(clickX - waldo.x, clickY - waldo.y);
-          if (dist <= waldo.radius) {
+          if (Math.hypot(x - waldo.x, y - waldo.y) <= waldo.radius) {
             found = true;
-            clearInterval(interval);
-            marker.style.left = `${e.clientX - rect.left}px`;
-            marker.style.top = `${e.clientY - rect.top}px`;
+            marker.style.left = `${x * 100}%`;
+            marker.style.top = `${y * 100}%`;
             marker.style.display = "block";
-            statusEl.textContent = `Found in ${timerEl.textContent}s!`;
+            statusEl.textContent = `Found in ${((performance.now() - startTime) / 1000).toFixed(2)}s!`;
           } else {
-            statusEl.textContent = "Not there—keep looking!";
+            statusEl.textContent = "Not there. Keep looking!";
           }
-          });
-        </script>
-
-
-        <!-- <img id="waldo-img" src="images/waldo_temp.jpg" alt="Where's Waldo Scene">
-        <div id="marker" class="hidden"></div> -->
-        <!-- <img src="images/WB_Mock1.png" alt="Mock up of the AR game homescreen"> -->
-      </div>
-     </section>
+        });
+      </script> -->
+    </section>
 
     <div class="more-work">
       <p>Wanna play another game?</p>
@@ -130,72 +89,15 @@
 
   </div>
 
-  <footer id="contact">
+  <footer class="site-footer">
     <div class="wrap">
       <div class="foot-meta">
-        <span>2026</span>
-        <span>A Very Bagel Christmas</span>
+        <p>About the Bagel Times Puzzles</p>
+        <p>Since the launch of the games in 2026, the Times has captivated solvers by providing engaging word and logic games. In 2026, we introduced all the puzzles. We strive to offer puzzles for all skill levels that everyone can enjoy playing just for today.</p>
       </div>
     </div>
   </footer>
 </main>
-
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Close enlarged image">&times;</button>
-  <img id="lightboxImg" src="" alt="">
-  <span class="lightbox-hint">Click image to zoom in</span>
-</div>
-
-<script>
-  (function(){
-    var lightbox = document.getElementById('lightbox');
-    var lightboxImg = document.getElementById('lightboxImg');
-    var closeBtn = document.getElementById('lightboxClose');
-
-    function openLightbox(src, alt){
-      lightboxImg.src = src;
-      lightboxImg.alt = alt || '';
-      lightboxImg.classList.remove('zoomed');
-      lightbox.classList.add('active');
-      document.body.classList.add('lightbox-open');
-    }
-    function closeLightbox(){
-      lightbox.classList.remove('active');
-      lightboxImg.classList.remove('zoomed');
-      document.body.classList.remove('lightbox-open');
-    }
-
-    document.querySelectorAll('main img').forEach(function(img){
-      img.style.cursor = 'zoom-in';
-      img.addEventListener('click', function(e){
-        e.preventDefault();
-        e.stopPropagation();
-        openLightbox(this.src, this.alt);
-      });
-    });
-
-    lightboxImg.addEventListener('click', function(e){
-      e.stopPropagation();
-      this.classList.toggle('zoomed');
-    });
-
-    lightboxImg.addEventListener('mousemove', function(e){
-      if(!this.classList.contains('zoomed')) return;
-      var rect = this.getBoundingClientRect();
-      var x = ((e.clientX - rect.left) / rect.width) * 100;
-      var y = ((e.clientY - rect.top) / rect.height) * 100;
-      this.style.transformOrigin = x + '% ' + y + '%';
-    });
-
-    closeBtn.addEventListener('click', closeLightbox);
-    lightbox.addEventListener('click', function(e){
-      if(e.target === lightbox){ closeLightbox(); }
-    });
-    document.addEventListener('keydown', function(e){
-      if(e.key === 'Escape'){ closeLightbox(); }
-    });
-  })();
-</script>
 
 
 </body>
