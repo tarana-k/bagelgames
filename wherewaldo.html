@@ -43,41 +43,22 @@
     <!-- ============ WHERE'S WALDO? ============ -->
     <section class="project-summary">
       <p>Tarana's mice have gotten out of lab!! Help her find all 4 of them</p>
-      <p>To reveal the answer, click below</p>
+      <p>To reveal the answer, click the lame button below the image</p>
       <div id="game-wrap">
         <img id="scene" src="images/wheres waldo.png" alt="Seek and find scene">
         <div id="marker"></div>
       </div>
-
-    <!--  This script is not working :(
-      <script>
-        // Normalized coordinates (0.0 to 1.0) so it works at any screen size
-        const waldo = { x: 0.62, y: 0.44, radius: 0.03 };
-
-        const img = document.getElementById("scene");
-        const marker = document.getElementById("marker");
-        const statusEl = document.getElementById("status");
-        const startTime = performance.now();
-        let found = false;
-
-        img.addEventListener("click", (e) => {
-          if (found) return;
-          const rect = img.getBoundingClientRect();
-          const x = (e.clientX - rect.left) / rect.width;
-          const y = (e.clientY - rect.top) / rect.height;
-
-          if (Math.hypot(x - waldo.x, y - waldo.y) <= waldo.radius) {
-            found = true;
-            marker.style.left = `${x * 100}%`;
-            marker.style.top = `${y * 100}%`;
-            marker.style.display = "block";
-            statusEl.textContent = `Found in ${((performance.now() - startTime) / 1000).toFixed(2)}s!`;
-          } else {
-            statusEl.textContent = "Not there. Keep looking!";
-          }
-        });
-      </script> -->
     </section>
+
+    <details>
+      <summary style="cursor: pointer; padding: 8px 12px; background: white; color:#007BFF; display: inline-block;">
+        <b>Can't find them? Click here to reveal the sneaky mice! (Click again to hide the image)</b>
+      </summary>
+      <div style="margin-top: 10px;">
+        <img src="images/wheres waldo reveal.png" alt="Revealed Image">
+      </div>
+    </details>
+
 
     <div class="more-work">
       <p>Wanna play another game?</p>
